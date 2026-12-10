@@ -260,9 +260,9 @@ $('#fasesUf').innerHTML=ufsLev.map(u=>{ const xs=proprias.filter(x=>x.uf===u&&x.
 
 
 /* filtros e tabela */
-function opts(sel,vals,todos){ $(sel).innerHTML='<option value="">'+todos+'</option>'+vals.map(v=>'<option>'+esc(v)+'</option>').join('') }
+function opts(sel,vals,todos){ $(sel).innerHTML='<option value="">'+todos+'</option>'+vals.map(v=>'<option value="'+esc(v)+'">'+esc(v)+'</option>').join('') }
 opts('#fUf',Object.keys(U).sort((a,b)=>(a==='BR')-(b==='BR')||a.localeCompare(b)),'Todos');
-$('#fUf').querySelectorAll('option').forEach(o=>{ if(o.value) o.textContent=o.value+' – '+NOMES_UF[o.value]+(U[o.value].lev?'':' (pendente)') });
+$('#fUf').querySelectorAll('option').forEach(o=>{ if(o.value) o.textContent=o.value+' – '+NOMES_UF[o.value]+(U[o.value].lev?'':' (levantamento pendente)') });
 opts('#fCargo',['Presidente','Vice-Presidente','Governador','Vice-Governador','Senador','1º Suplente','2º Suplente','Deputado Federal','Deputado Estadual','Deputado Distrital'].filter(c=>C.some(x=>x.cargo===c)),'Todos');
 opts('#fRes',['Eleitos','Suplentes','Não eleitos','Votos anulados'],'Todos');
 opts('#fAnd',ordemBarra.filter(f=>cont[f]),'Todos');
