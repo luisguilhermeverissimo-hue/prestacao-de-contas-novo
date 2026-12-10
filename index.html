@@ -275,7 +275,7 @@ function filtra(){ const b=$('#fBusca').value.normalize('NFD').replace(/\p{M}/gu
    (!b||(x.urna+' '+x.nome).normalize('NFD').replace(/\p{M}/gu,'').toUpperCase().includes(b))) }
 function render(){ lista=filtra().sort((a,b)=>(!!b.lev-!!a.lev)||a.uf.localeCompare(b.uf)||(eleito(b)-eleito(a))||a.urna.localeCompare(b.urna)); lim=100; desenha() }
 function desenha(){ const ps=lista.slice(0,lim);
-  $('#tb').innerHTML=ps.map(x=>'<tr data-i="'+C.indexOf(x)+'"><td><b>'+x.uf+'</b></td><td><div class="nm">'+esc(x.urna)+'</div><div class="sm">'+esc(x.cargo)+(x.conj?' · conta na PCE do titular':'')+'</div></td><td>'+esc(x.res)+'</td><td>'+chipFase(x)+'</td><td>'+chip(x.tec)+'</td><td>'+chip(x.mp)+'</td><td>'+chip(x.jul)+(x.jul&&!x.md?'<div class="sm">fundamento não informado</div>':'')+'</td></tr>').join('');
+  $('#tb').innerHTML=ps.map(x=>'<tr data-i="'+C.indexOf(x)+'"><td><b>'+x.uf+'</b></td><td><div class="nm">'+esc(x.urna)+'</div><div class="sm">'+esc(x.cargo)+(x.conj?' · conta na PCE do titular':'')+'</div></td><td>'+esc(x.res)+'</td><td>'+chipFase(x)+'</td><td>'+(x.lev?chip(x.tec,'Não emitido'):chip(x.tec))+'</td><td>'+(x.lev?chip(x.mp,'Não emitido'):chip(x.mp))+'</td><td>'+(x.lev?chip(x.jul,'Não julgada'):chip(x.jul))+(x.jul&&!x.md?'<div class="sm">fundamento não informado</div>':'')+'</td></tr>').join('');
   $('#contagem').innerHTML='<b class="num">'+fmt(lista.length)+'</b> candidaturas'+(lista.length>lim?' · mostrando '+fmt(lim):'');
   $('#mais').innerHTML=lista.length>lim?'<button class="btn" type="button" id="btnMais">Mostrar mais '+Math.min(100,lista.length-lim)+'</button>':'';
   if($('#btnMais')) $('#btnMais').onclick=()=>{lim+=100;desenha()};
