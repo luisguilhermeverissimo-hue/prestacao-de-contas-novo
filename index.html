@@ -243,7 +243,7 @@ details.mp-lista[open] summary{margin-bottom:14px}
 
 <main>
 <section id="visao">
-  <div class="cab"><div class="n">01</div><div><span class="rot">Visão geral</span><h2>Onde estão as contas de campanha de 2026</h2>
+  <div class="cab"><div class="n">01</div><div><span class="rot">Visão geral</span><h2>Panorama das Prestações de Contas de 2026</h2>
     <p id="intro"></p></div></div>
   <div class="kpis" id="kpis"></div>
   <div class="bloco">
@@ -385,7 +385,7 @@ $('#sub').textContent='Eleições 2026 · posição dos autos em '+D.posicao;
 $('#rodPos').textContent='Posição dos autos em '+D.posicao+'. Documento de uso do Partido Novo.';
 const pcesLidas=proprias.filter(x=>x.lev).length;
 const nProp=C.filter(x=>!x.conj).length, nConj=C.filter(x=>x.conj).length;
-$('#intro').innerHTML='Este painel acompanha a prestação de contas de campanha das <b>'+fmt(C.length)+' candidaturas</b> do Partido Novo nas Eleições 2026, com base nos autos eletrônicos da Justiça Eleitoral. Para cada candidatura, mostra a fase do processo, o parecer técnico conclusivo da unidade de contas, o parecer do Ministério Público Eleitoral e, quando houver, o resultado do julgamento e seus fundamentos.';
+$('#intro').innerHTML='Este painel apresenta e acompanha os dados da prestação de contas de campanha das <b>'+fmt(C.length)+' candidaturas</b> do Partido Novo nas Eleições 2026, com base nos autos eletrônicos da Justiça Eleitoral. Para cada candidatura, mostra a fase do processo, o parecer técnico conclusivo da unidade de contas, o parecer do Ministério Público Eleitoral e, quando houver, o resultado do julgamento e seus fundamentos.';
 const nTec=proprias.filter(x=>x.tec).length, nMp=proprias.filter(x=>x.mp).length;
 const nPautaC=C.filter(x=>fase(x)==='Em pauta').length;
 const nPauta=proprias.filter(x=>fase(x)==='Em pauta').length, nJul=proprias.filter(x=>x.jul).length;
@@ -477,7 +477,7 @@ function filtra(){ const b=$('#fBusca').value.normalize('NFD').replace(/\p{M}/gu
    (!b||(x.urna+' '+x.nome).normalize('NFD').replace(/\p{M}/gu,'').toUpperCase().includes(b))) }
 function render(){ lista=filtra().sort((a,b)=>(!!b.lev-!!a.lev)||a.uf.localeCompare(b.uf)||(eleito(b)-eleito(a))||a.urna.localeCompare(b.urna)); lim=100; desenha() }
 function desenha(){ const ps=lista.slice(0,lim);
-  $('#tb').innerHTML=ps.map(x=>'<tr data-i="'+C.indexOf(x)+'"><td><b>'+x.uf+'</b></td><td><div class="nm">'+esc(x.urna)+'</div><div class="sm">'+esc(x.cargo)+(x.conj?' · conta na PCE do titular':'')+'</div></td><td>'+esc(x.res)+'</td><td>'+chipFase(x)+'</td><td>'+(x.lev?chip(x.tec,'Não emitido'):chip(x.tec))+'</td><td>'+(x.lev?chip(x.mp,'Não emitido'):chip(x.mp))+'</td><td>'+(x.lev?chip(x.jul,'Não julgada'):chip(x.jul))+(x.jul&&!x.md?'<div class="sm">fundamento não informado</div>':'')+'</td></tr>').join('');
+  $('#tb').innerHTML=ps.map(x=>'<tr data-i="'+C.indexOf(x)+'"><td><b>'+x.uf+'</b></td><td><div class="nm">'+esc(x.urna)+'</div><div class="sm">'+esc(x.cargo)+(x.conj?' · conta na PCE do titular':'')+'</div></td><td>'+esc(x.res)+'</td><td>'+chipFase(x)+'</td><td>'+(x.lev?chip(x.tec,'Não emitido'):chip(x.tec))+'</td><td>'+(x.lev?chip(x.mp,'Não emitido'):chip(x.mp))+'</td><td>'+(x.lev?chip(x.jul,'Não julgada'):chip(x.jul))+(x.jul&&x.jul!=='Aprovação'&&!x.md?'<div class="sm">fundamento não informado</div>':'')+'</td></tr>').join('');
   $('#contagem').innerHTML='<b class="num">'+fmt(lista.length)+'</b> candidaturas'+(lista.length>lim?' · mostrando '+fmt(lim):'');
   $('#mais').innerHTML=lista.length>lim?'<button class="btn" type="button" id="btnMais">Mostrar mais '+Math.min(100,lista.length-lim)+'</button>':'';
   if($('#btnMais')) $('#btnMais').onclick=()=>{lim+=100;desenha()};
