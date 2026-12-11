@@ -35,7 +35,7 @@ section{padding:56px 0 8px}
 .cab p{max-width:760px;margin-top:10px}
 .cab .rot{display:block;margin-bottom:4px}
 
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:26px 30px;margin:8px 0 30px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px 30px;margin:8px 0 30px}
 .kpi{border-left:2px solid var(--menta);padding:2px 0 2px 16px}
 .kpi .v{font-size:30px;font-weight:600;color:var(--tinta);line-height:1.2;margin-top:4px}
 .kpi .v.dest{color:var(--menta)}
@@ -253,6 +253,7 @@ details.mp-lista[open] summary{margin-bottom:14px}
   .mp-movel .mp-tip{display:block!important;position:static;width:auto;box-shadow:none;pointer-events:auto}
 }
 @media (max-width:900px){
+  .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
   .fal{grid-template-columns:minmax(0,1fr) 70px}.fal .b{grid-column:1/-1;grid-row:2}
   header.top nav{display:none}
   .mapa-wrap,.duas,.mp{grid-template-columns:1fr}
@@ -425,12 +426,13 @@ const pcesLidas=proprias.filter(x=>x.lev).length;
 const nProp=C.filter(x=>!x.conj).length, nConj=C.filter(x=>x.conj).length;
 $('#intro').innerHTML='Este painel apresenta e acompanha os dados da prestação de contas de campanha das <b>'+fmt(C.length)+' candidaturas</b> do Partido Novo nas Eleições 2026, com base nos autos eletrônicos da Justiça Eleitoral. Para cada candidatura, mostra a fase do processo, o parecer técnico conclusivo da unidade de contas, o parecer do Ministério Público Eleitoral e, quando houver, o resultado do julgamento e seus fundamentos.';
 const nTec=proprias.filter(x=>x.tec).length, nMp=proprias.filter(x=>x.mp).length;
-const nPautaC=C.filter(x=>fase(x)==='Em pauta').length;
-const nPauta=proprias.filter(x=>fase(x)==='Em pauta').length, nJul=proprias.filter(x=>x.jul).length, nJulC=C.filter(x=>fase(x)==='Julgada').length;
+const nJul=proprias.filter(x=>x.jul).length, nJulC=C.filter(x=>fase(x)==='Julgada').length;
 const nDesTec=proprias.filter(x=>tipo(x.tec)==='ds'||tipo(x.mp)==='ds').length;
+const nApS=proprias.filter(x=>x.jul==='Aprovação').length, nApR=proprias.filter(x=>x.jul==='Aprovação com ressalvas').length, nDes=proprias.filter(x=>x.jul==='Desaprovação').length;
 const K=[[fmt(C.length),'Candidaturas','em 27 estados e na Presidência da República'],
- [fmt(nPauta),'Em pauta de julgamento','processos incluídos em sessão do Tribunal'+(nPautaC>nPauta?' ('+nPautaC+' candidaturas, contando as de suplente na conta do titular)':'')],
- [fmt(nJul),'Contas julgadas','com resultado juntado aos autos'+(nJulC>nJul?' ('+fmt(nJulC)+' candidaturas, contando '+(nJulC-nJul===1?'a':'as')+' de suplente na conta do titular)':'')]];
+ [fmt(nJul),'Contas julgadas','com resultado juntado aos autos'+(nJulC>nJul?' ('+fmt(nJulC)+' candidaturas, contando '+(nJulC-nJul===1?'a':'as')+' de suplente na conta do titular)':'')],
+ [fmt(nApS+nApR),'Contas aprovadas',fmt(nApS)+' sem ressalvas e '+fmt(nApR)+' com ressalvas'],
+ [fmt(nDes),'Contas desaprovadas','julgamento pela desaprovação das contas']];
 $('#kpis').innerHTML=K.map(k=>'<div class="kpi"><span class="rot">'+k[1]+'</span><div class="v'+(k[3]?' dest':'')+' num">'+k[0]+'</div><div class="d">'+esc(k[2])+'</div></div>').join('');
 const ordemBarra=['Julgada','Em pauta','Conclusa para julgamento','Com parecer técnico','Em diligência','Em análise técnica','Autuada','Sobrestada','Conta conjunta com titular de outro partido','Processo a identificar','Levantamento pendente'];
 const cont={}; C.forEach(x=>{const f=fase(x); cont[f]=(cont[f]||0)+1});
