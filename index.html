@@ -171,6 +171,42 @@ footer .pos{font-size:12px;color:#6F7B76}
 .fal .q{text-align:right;color:var(--tinta)}
 .fal .q b{font-weight:600}
 
+/* pesquisa no painel (Ctrl+K) */
+.busca-bar{padding-top:32px}
+.busca-bar+section{padding-top:34px}
+.busca-campo{width:100%;display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--fio);padding:12px 16px;font-size:14px;color:#6F7B76;text-align:left;font-weight:300}
+.busca-campo:hover{border-color:var(--menta)}
+.busca-campo:focus-visible{outline:2px solid var(--menta);outline-offset:1px}
+.busca-campo svg{flex:none;width:17px;height:17px;stroke:var(--tinta)}
+.busca-campo span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+kbd{font-family:inherit;font-size:11px;font-weight:500;color:var(--tinta);border:1px solid var(--fio);border-bottom-width:2px;border-radius:4px;padding:1px 7px;background:var(--fundo);white-space:nowrap}
+.bq{position:fixed;inset:0;z-index:70;background:rgba(13,37,26,.42);display:none;padding:9vh 3vw 3vh}
+.bq.on{display:block}
+.bq-cx{max-width:700px;margin:0 auto;background:#fff;box-shadow:0 14px 48px rgba(0,0,0,.28);display:flex;flex-direction:column;max-height:82vh}
+.bq-in{display:flex;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid var(--fio)}
+.bq-in svg{flex:none;width:18px;height:18px;stroke:var(--tinta)}
+.bq-in input{flex:1;min-width:0;border:0;outline:0;font-family:inherit;font-size:16px;color:var(--grafite);background:transparent}
+.bq-res{overflow:auto;padding:6px 0 8px}
+.bq-g{padding:12px 18px 4px}
+.bq-it{display:flex;align-items:flex-start;gap:12px;padding:8px 18px;cursor:pointer;border-left:2px solid transparent}
+.bq-it.on{background:var(--t3);border-left-color:var(--menta)}
+.bq-it .tx{flex:1;min-width:0}
+.bq-it .l1{font-size:13.5px;color:var(--tinta);font-weight:500;line-height:1.35}
+.bq-it .l1 .cat{font-weight:300;color:#6F7B76}
+.bq-it .l2{font-size:12px;color:#6F7B76;line-height:1.4}
+.bq-it .tr{font-size:12px;color:var(--texto);line-height:1.45;margin-top:3px}
+.bq-it mark{background:#D7F0E6;color:var(--floresta);padding:0 1px}
+.bq-it .q{flex:none;font-size:12px;color:#6F7B76;padding-top:1px}
+.bq-it.todas .l1{color:var(--menta)}
+.bq-vz{padding:18px;font-size:13px;color:#6F7B76;line-height:1.6}
+.bq-vz b{font-weight:500}
+.bq-rod{display:flex;gap:16px;flex-wrap:wrap;padding:9px 18px;border-top:1px solid var(--t1);font-size:11.5px;color:var(--rotulo)}
+.pq{display:inline-flex;align-items:center;gap:6px;background:var(--t3);border:1px solid var(--t2);padding:1px 4px 1px 10px;font-size:12px;color:var(--tinta);margin-left:6px}
+.pq button{border:0;background:transparent;color:var(--tinta);font-size:15px;line-height:1;padding:0 4px}
+.bq-fx{display:none;flex:none;padding:3px 13px}
+@media (hover:none){ .busca-campo kbd,.bq-rod,.bq-esc{display:none} .bq-fx{display:inline-block} }
+@media (max-width:700px){ .bq{padding:0} .bq-cx{max-height:100vh;height:100%} .bq-esc{display:none} .bq-fx{display:inline-block} }
+
 /* mapa das fases por estado (malha de UFs do IBGE) */
 .mp{display:grid;grid-template-columns:minmax(0,560px) minmax(0,1fr);gap:34px;align-items:start}
 .mp-mapa{position:relative}
@@ -228,7 +264,7 @@ details.mp-lista[open] summary{margin-bottom:14px}
 }
 @media print{
   header.top{position:static}
-  .filtros,.resumo-f .btn,.mais,.veu,.ficha,.pop{display:none!important}
+  .filtros,.resumo-f .btn,.mais,.veu,.ficha,.pop,.busca-bar,.bq{display:none!important}
   section{page-break-inside:avoid}
 }
 </style>
@@ -242,6 +278,7 @@ details.mp-lista[open] summary{margin-bottom:14px}
 </div></header>
 
 <main>
+<div class="busca-bar"><button type="button" class="busca-campo" id="bAbrir" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Pesquisar no painel: candidato, processo, estado, fase, parecer, falha…</span><kbd>Ctrl K</kbd></button></div>
 <section id="visao">
   <div class="cab"><div class="n">01</div><div><span class="rot">Visão geral</span><h2>Panorama das Prestações de Contas de 2026</h2>
     <p id="intro"></p></div></div>
@@ -348,6 +385,7 @@ details.mp-lista[open] summary{margin-bottom:14px}
 
 <footer><div class="in"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5NS41OCA1OC44NyIgd2lkdGg9Ijk1LjU4IiBoZWlnaHQ9IjU4Ljg3Ij48cGF0aCBmaWxsPSIjMDA2ODUxIiBmaWxsLXJ1bGU9Im5vbnplcm8iIGQ9Ik03NC4yIDM2LjU3TDcwLjIxIDM2LjU3TDU1LjM0IDEwLjgyTDI3LjYgNTguODZMMzYuMTEgNTguODZMNTIuOTcgMjkuNjZMNTQuOTYgMzMuMTJMNDAuMSA1OC44N0w5NS41OCA1OC44Nkw5MS4zMyA1MS41TDU3LjYgNTEuNUw1OS42IDQ4LjA0TDg5LjMzIDQ4LjA0TDYxLjU5IDBMNTcuMzQgNy4zNkw3NC4yIDM2LjU3Ii8+PHBhdGggZmlsbD0iI0FFQURCMyIgZmlsbC1ydWxlPSJub256ZXJvIiBkPSJNNDUuOTMgMjAuNjhMNDAuMjMgMTAuODJMMjUuMzcgMzYuNTdMMjEuMzggMzYuNTdMMzguMjQgNy4zNkwzMy45OSAwTDYuMjUgNDguMDVMMzAuMTMgNDguMDVMNDUuOTMgMjAuNjhNMCA1OC44NkwyMy44OCA1OC44NkwyOC4xMyA1MS41TDQuMjUgNTEuNUwwIDU4Ljg2Ii8+PC9zdmc+" alt=""><span class="pos" id="rodPos"></span><span class="ass">Monteiro e Monteiro Advogados Associados</span></div></footer>
 
+<div class="bq" id="bq" role="dialog" aria-modal="true" aria-label="Pesquisar no painel"><div class="bq-cx"><div class="bq-in"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="bqI" type="search" autocomplete="off" spellcheck="false" placeholder="Nome, processo, estado, fase, parecer, falha…" aria-label="Pesquisar no painel" aria-controls="bqR"><kbd class="bq-esc">Esc</kbd><button type="button" class="btn bq-fx" id="bqF">Fechar</button></div><div class="bq-res" id="bqR"></div><div class="bq-rod"><span><kbd>↑</kbd> <kbd>↓</kbd> navegar</span><span><kbd>Enter</kbd> abrir</span><span><kbd>Esc</kbd> fechar</span></div></div></div>
 <div class="veu" id="veu"></div>
 <aside class="ficha" id="ficha" aria-live="polite"></aside>
 <div class="pop" id="pop" role="dialog" aria-modal="true" aria-labelledby="popt"><div class="pj"><div class="pt"><span id="popt"></span><a id="popn" target="_blank" rel="noopener">Abrir em nova aba</a><button type="button" id="popf">Fechar</button></div><iframe id="popi" title="Documento"></iframe></div></div>
@@ -388,11 +426,11 @@ const nProp=C.filter(x=>!x.conj).length, nConj=C.filter(x=>x.conj).length;
 $('#intro').innerHTML='Este painel apresenta e acompanha os dados da prestação de contas de campanha das <b>'+fmt(C.length)+' candidaturas</b> do Partido Novo nas Eleições 2026, com base nos autos eletrônicos da Justiça Eleitoral. Para cada candidatura, mostra a fase do processo, o parecer técnico conclusivo da unidade de contas, o parecer do Ministério Público Eleitoral e, quando houver, o resultado do julgamento e seus fundamentos.';
 const nTec=proprias.filter(x=>x.tec).length, nMp=proprias.filter(x=>x.mp).length;
 const nPautaC=C.filter(x=>fase(x)==='Em pauta').length;
-const nPauta=proprias.filter(x=>fase(x)==='Em pauta').length, nJul=proprias.filter(x=>x.jul).length;
+const nPauta=proprias.filter(x=>fase(x)==='Em pauta').length, nJul=proprias.filter(x=>x.jul).length, nJulC=C.filter(x=>fase(x)==='Julgada').length;
 const nDesTec=proprias.filter(x=>tipo(x.tec)==='ds'||tipo(x.mp)==='ds').length;
 const K=[[fmt(C.length),'Candidaturas','em 27 estados e na Presidência da República'],
  [fmt(nPauta),'Em pauta de julgamento','processos incluídos em sessão do Tribunal'+(nPautaC>nPauta?' ('+nPautaC+' candidaturas, contando as de suplente na conta do titular)':'')],
- [fmt(nJul),'Contas julgadas','com resultado juntado aos autos']];
+ [fmt(nJul),'Contas julgadas','com resultado juntado aos autos'+(nJulC>nJul?' ('+fmt(nJulC)+' candidaturas, contando '+(nJulC-nJul===1?'a':'as')+' de suplente na conta do titular)':'')]];
 $('#kpis').innerHTML=K.map(k=>'<div class="kpi"><span class="rot">'+k[1]+'</span><div class="v'+(k[3]?' dest':'')+' num">'+k[0]+'</div><div class="d">'+esc(k[2])+'</div></div>').join('');
 const ordemBarra=['Julgada','Em pauta','Conclusa para julgamento','Com parecer técnico','Em diligência','Em análise técnica','Autuada','Sobrestada','Conta conjunta com titular de outro partido','Processo a identificar','Levantamento pendente'];
 const cont={}; C.forEach(x=>{const f=fase(x); cont[f]=(cont[f]||0)+1});
@@ -470,22 +508,102 @@ opts('#fAnd',ordemBarra.filter(f=>cont[f]),'Todos');
 ['#fTec','#fMp','#fJul'].forEach(s=>opts(s,['Aprovação','Aprovação com ressalvas','Desaprovação','Sem parecer'],'Todos'));
 $('#fJul').innerHTML='<option value="">Todos</option><option>Aprovação</option><option>Aprovação com ressalvas</option><option>Desaprovação</option><option>Não julgadas</option>';
 $('#fFal').innerHTML='<option value="">Todas</option>'+D.falhas.map(f=>'<option value="'+f.k+'">'+esc(f.l)+'</option>').join('');
-let lim=100, lista=[];
+let lim=100, lista=[], pesq=null;
 function filtra(){ const b=$('#fBusca').value.normalize('NFD').replace(/\p{M}/gu,'').toUpperCase().trim(), uf=$('#fUf').value, ca=$('#fCargo').value, re=$('#fRes').value, an=$('#fAnd').value, te=$('#fTec').value, mp=$('#fMp').value, ju=$('#fJul').value, fa=$('#fFal').value;
   const pv=(v,f)=>!f||(f==='Sem parecer'?!v:v===f);
-  return C.filter(x=>(!fa||(x.fal||[]).includes(fa))&&(!uf||x.uf===uf)&&(!ca||x.cargo===ca)&&(!re||grupoRes(x)===re)&&(!an||fase(x)===an)&&pv(x.tec,te)&&pv(x.mp,mp)&&(!ju||(ju==='Não julgadas'?!x.jul:x.jul===ju))&&
+  return C.filter(x=>(!pesq||pesq.s.has(x))&&(!fa||(x.fal||[]).includes(fa))&&(!uf||x.uf===uf)&&(!ca||x.cargo===ca)&&(!re||grupoRes(x)===re)&&(!an||fase(x)===an)&&pv(x.tec,te)&&pv(x.mp,mp)&&(!ju||(ju==='Não julgadas'?!x.jul:x.jul===ju))&&
    (!b||(x.urna+' '+x.nome).normalize('NFD').replace(/\p{M}/gu,'').toUpperCase().includes(b))) }
 function render(){ lista=filtra().sort((a,b)=>(!!b.lev-!!a.lev)||a.uf.localeCompare(b.uf)||(eleito(b)-eleito(a))||a.urna.localeCompare(b.urna)); lim=100; desenha() }
 function desenha(){ const ps=lista.slice(0,lim);
   $('#tb').innerHTML=ps.map(x=>'<tr data-i="'+C.indexOf(x)+'"><td><b>'+x.uf+'</b></td><td><div class="nm">'+esc(x.urna)+'</div><div class="sm">'+esc(x.cargo)+(x.conj?' · conta na PCE do titular':'')+'</div></td><td>'+esc(x.res)+'</td><td>'+chipFase(x)+'</td><td>'+(x.lev?chip(x.tec,'Não emitido'):chip(x.tec))+'</td><td>'+(x.lev?chip(x.mp,'Não emitido'):chip(x.mp))+'</td><td>'+(x.lev?chip(x.jul,'Não julgada'):chip(x.jul))+(x.jul&&x.jul!=='Aprovação'&&!x.md?'<div class="sm">fundamento não informado</div>':'')+'</td></tr>').join('');
-  $('#contagem').innerHTML='<b class="num">'+fmt(lista.length)+'</b> candidaturas'+(lista.length>lim?' · mostrando '+fmt(lim):'');
+  $('#contagem').innerHTML='<b class="num">'+fmt(lista.length)+'</b> candidaturas'+(lista.length>lim?' · mostrando '+fmt(lim):'')+(pesq?'<span class="pq">Pesquisa: “'+esc(pesq.q)+'”<button type="button" id="pqX" aria-label="Remover a pesquisa">×</button></span>':'');
+  if($('#pqX')) $('#pqX').onclick=()=>{ pesq=null; render() };
   $('#mais').innerHTML=lista.length>lim?'<button class="btn" type="button" id="btnMais">Mostrar mais '+Math.min(100,lista.length-lim)+'</button>':'';
   if($('#btnMais')) $('#btnMais').onclick=()=>{lim+=100;desenha()};
   document.querySelectorAll('#tb tr').forEach(tr=>tr.addEventListener('click',()=>ficha(+tr.dataset.i))) }
-function limpar(r=true){ ['#fBusca','#fUf','#fCargo','#fRes','#fAnd','#fTec','#fMp','#fJul','#fFal'].forEach(s=>$(s).value=''); document.querySelectorAll('.uf').forEach(e=>e.classList.remove('sel')); if(r) render() }
+function limpar(r=true){ pesq=null; ['#fBusca','#fUf','#fCargo','#fRes','#fAnd','#fTec','#fMp','#fJul','#fFal'].forEach(s=>$(s).value=''); document.querySelectorAll('.uf').forEach(e=>e.classList.remove('sel')); if(r) render() }
 ['#fUf','#fCargo','#fRes','#fAnd','#fTec','#fMp','#fJul','#fFal'].forEach(s=>$(s).addEventListener('change',render));
 $('#fBusca').addEventListener('input',render); $('#limpar').addEventListener('click',()=>limpar());
 render();
+
+/* pesquisa no painel (Ctrl+K): candidaturas e categorias, sobre os dados já publicados */
+(function(){
+  const N=s=>String(s??'').normalize('NFD').replace(/\p{M}/gu,'').toUpperCase();
+  const NK=s=>[...String(s??'')].map(ch=>{ const t=ch.normalize('NFD').replace(/\p{M}/gu,'').toUpperCase(); return t.length===1?t:ch }).join('');
+  const W=s=>' '+N(s).replace(/[^A-Z0-9]+/g,' ')+' ';
+  const FL={}; D.falhas.forEach(f=>FL[f.k]=f.l);
+  const SIG=Object.keys(NOMES_UF).filter(u=>u!=='BR');
+  const IX=C.map(x=>({nome:W(x.urna+' '+x.nome), dig:(x.npu||'').replace(/\D/g,''),
+    tudo:W([x.urna,x.nome,x.npu,x.uf,NOMES_UF[x.uf],x.cargo,x.res,grupoRes(x),fase(x),x.fase,
+      x.tec?'parecer tecnico '+x.tec:'',x.mp?'parecer mp ministerio publico '+x.mp:'',x.jul?'julgamento julgada '+x.jul:'',
+      (x.fal||[]).map(k=>'falha '+(FL[k]||'')).join(' '),x.mt,x.mm,x.md,x.obs,x.rel?'relator '+x.rel:'',x.titurna,x.titnome].join(' '))}));
+  const TRECHOS=[['mt','Parecer técnico'],['mm','Parecer do MP'],['md','Julgamento'],['obs','Observação']];
+  function toks(q){ const t=N(q).replace(/[^A-Z0-9]+/g,' ').trim().split(' ').filter(Boolean), uf=[], r=[];
+    t.forEach(w=>{ if(w.length===2&&SIG.includes(w)&&!uf.includes(w)) uf.push(w); else r.push(w) }); return {uf,r} }
+  const casa=(ix,w)=>(/^\d{3,}$/.test(w)&&ix.dig.includes(w))||ix.tudo.includes(' '+w);
+
+  /* categorias = filtros da tabela */
+  const CAT=[]; const pv=(v,f)=>f==='Sem parecer'?!v:v===f;
+  const add=(g,l,ch,sel,val,pred)=>CAT.push({g,l,w:W(g+' '+l+' '+ch),sel,val,pred});
+  Object.keys(U).forEach(u=>add('Estado',NOMES_UF[u],u==='BR'?'presidente':u,'#fUf',u,x=>x.uf===u));
+  [...$('#fCargo').options].filter(o=>o.value).forEach(o=>add('Cargo',o.value,'','#fCargo',o.value,x=>x.cargo===o.value));
+  [...$('#fRes').options].filter(o=>o.value).forEach(o=>add('Resultado na eleição',o.value,'','#fRes',o.value,x=>grupoRes(x)===o.value));
+  [...$('#fAnd').options].filter(o=>o.value).forEach(o=>add('Fase',o.value,'andamento','#fAnd',o.value,x=>fase(x)===o.value));
+  ['Aprovação','Aprovação com ressalvas','Desaprovação','Sem parecer'].forEach(v=>{
+    add('Parecer técnico',v,'','#fTec',v,x=>pv(x.tec,v)); add('Parecer do MP',v,'ministerio publico','#fMp',v,x=>pv(x.mp,v)) });
+  ['Aprovação','Aprovação com ressalvas','Desaprovação','Não julgadas'].forEach(v=>add('Julgamento',v,v==='Não julgadas'?'':'julgada','#fJul',v,x=>v==='Não julgadas'?!x.jul:x.jul===v));
+  D.falhas.forEach(f=>add('Falha apontada',f.l,'','#fFal',f.k,x=>(x.fal||[]).includes(f.k)));
+
+  const bq=$('#bq'), inp=$('#bqI'), res=$('#bqR'); let acoes=[], ativo=0, ultimoFoco=null;
+  function trecho(txt,ws){ const k=NK(txt); let p=-1, w0='';
+    for(const w of ws.filter(w=>w.length>=4).sort((a,b)=>b.length-a.length)){ const re=new RegExp('(^|[^A-Z0-9])'+w.replace(/[^A-Z0-9]/g,'')); const m=re.exec(k); if(m){ p=m.index+m[1].length; w0=w; break } }
+    if(p<0) return ''; const a=Math.max(0,p-55), b=Math.min(txt.length,p+w0.length+75);
+    return (a>0?'…':'')+esc(txt.slice(a,p))+'<mark>'+esc(txt.slice(p,p+w0.length))+'</mark>'+esc(txt.slice(p+w0.length,b))+(b<txt.length?'…':'') }
+  function busca(){ const q=inp.value.trim(), {uf,r}=toks(q); acoes=[]; let h='';
+    if(!uf.length&&!r.length){ res.innerHTML='<div class="bq-vz">Pesquise por <b>nome do candidato</b>, <b>número do processo</b>, <b>estado</b>, <b>cargo</b>, <b>fase</b>, <b>parecer</b>, <b>julgamento</b> ou <b>falha apontada</b>. As palavras se somam.<br>Exemplos: <i>desaprovação</i> · <i>em pauta</i> · <i>fonte vedada</i> · <i>SP deputado federal</i> · <i>combustível</i></div>'; return }
+    const nUf=x=>!uf.length||uf.includes(x.uf);
+    /* categorias */
+    let cats=[];
+    if(r.length) cats=CAT.filter(c=>r.every(w=>c.w.includes(' '+w)));
+    else cats=CAT.filter(c=>c.sel==='#fUf'&&uf.includes(c.val));
+    cats=cats.map(c=>({c,n:C.filter(x=>c.pred(x)&&(c.sel==='#fUf'||nUf(x))).length})).filter(o=>o.n).slice(0,7);
+    if(cats.length){ h+='<div class="bq-g rot">Categorias · filtram a tabela</div>';
+      cats.forEach(o=>{ const c=o.c, comUf=uf.length===1&&c.sel!=='#fUf';
+        acoes.push(()=>{ limpar(false); $(c.sel).value=c.val; if(comUf) $('#fUf').value=uf[0]; render(); vai() });
+        h+='<div class="bq-it" data-a="'+(acoes.length-1)+'"><div class="tx"><div class="l1"><span class="cat">'+esc(c.g)+':</span> '+esc(c.l)+(comUf?' <span class="cat">· '+esc(NOMES_UF[uf[0]])+'</span>':'')+'</div></div><span class="q num">'+fmt(o.n)+(o.n===1?' candidatura':' candidaturas')+'</span></div>' }) }
+    /* candidaturas */
+    const hits=[]; C.forEach((x,i)=>{ if(nUf(x)&&r.every(w=>casa(IX[i],w))) hits.push(i) });
+    const sc=i=>r.length&&r.every(w=>IX[i].nome.includes(' '+w))?2:0;
+    hits.sort((a,b)=>sc(b)-sc(a)||(!!C[b].lev-!!C[a].lev)||(eleito(C[b])-eleito(C[a]))||C[a].urna.localeCompare(C[b].urna));
+    if(hits.length){ h+='<div class="bq-g rot">Candidaturas</div>';
+      hits.slice(0,8).forEach(i=>{ const x=C[i]; let tr='';
+        if(r.length&&!sc(i)) for(const [k,l] of TRECHOS){ if(x[k]){ const t=trecho(x[k],r); if(t){ tr='<div class="tr"><span class="cat muted">'+l+':</span> '+t+'</div>'; break } } }
+        acoes.push(()=>{ fechaBq(false); ficha(i) });
+        h+='<div class="bq-it" data-a="'+(acoes.length-1)+'"><div class="tx"><div class="l1">'+esc(x.urna)+'</div><div class="l2">'+esc(x.uf)+' · '+esc(x.cargo)+' · '+esc(x.res)+(x.npu?' · '+esc(x.npu):'')+'</div>'+tr+'</div><span class="q">'+chipFase(x)+'</span></div>' });
+      acoes.push(()=>{ limpar(false); pesq={q,s:new Set(hits.map(i=>C[i]))}; render(); vai() });
+      h+='<div class="bq-it todas" data-a="'+(acoes.length-1)+'"><div class="tx"><div class="l1">Ver '+(hits.length===1?'a candidatura':'as '+fmt(hits.length)+' candidaturas')+' na tabela</div></div><span class="q">Enter</span></div>' }
+    if(!h) h='<div class="bq-vz">Nada encontrado para <b>'+esc(q)+'</b>. Confira a grafia ou use menos palavras.</div>';
+    res.innerHTML=h; ativo=0; marca(); res.scrollTop=0 }
+  function marca(){ const its=res.querySelectorAll('.bq-it'); its.forEach((e,j)=>e.classList.toggle('on',j===ativo)); if(its[ativo]) its[ativo].scrollIntoView({block:'nearest'}) }
+  function vai(){ fechaBq(false); $('#candidaturas').scrollIntoView() }
+  function abreBq(){ if(bq.classList.contains('on')){ inp.select(); return } ultimoFoco=document.activeElement; fecha(); bq.classList.add('on'); document.body.style.overflow='hidden'; inp.focus(); inp.select(); busca() }
+  function fechaBq(volta=true){ bq.classList.remove('on'); document.body.style.overflow=''; if(volta&&ultimoFoco&&ultimoFoco.focus) ultimoFoco.focus() }
+  res.addEventListener('mousemove',e=>{ const it=e.target.closest('.bq-it'); if(!it) return; const j=[...res.querySelectorAll('.bq-it')].indexOf(it); if(j!==ativo){ ativo=j; marca() } });
+  res.addEventListener('click',e=>{ const it=e.target.closest('.bq-it'); if(it) acoes[+it.dataset.a]() });
+  inp.addEventListener('input',busca);
+  bq.addEventListener('click',e=>{ if(e.target===bq) fechaBq() });
+  $('#bAbrir').addEventListener('click',abreBq); $('#bqF').addEventListener('click',()=>fechaBq());
+  if(/Mac|iPhone|iPad/.test(navigator.platform)) $('#bAbrir kbd').textContent='⌘ K';
+  window.addEventListener('keydown',e=>{
+    if((e.ctrlKey||e.metaKey)&&!e.altKey&&e.key.toLowerCase()==='k'){ e.preventDefault(); abreBq(); return }
+    if(!bq.classList.contains('on')) return;
+    const n=res.querySelectorAll('.bq-it').length;
+    if(e.key==='Escape'){ e.preventDefault(); e.stopImmediatePropagation(); fechaBq() }
+    else if(e.key==='ArrowDown'&&n){ e.preventDefault(); ativo=(ativo+1)%n; marca() }
+    else if(e.key==='ArrowUp'&&n){ e.preventDefault(); ativo=(ativo-1+n)%n; marca() }
+    else if(e.key==='Enter'&&n){ e.preventDefault(); const it=res.querySelectorAll('.bq-it')[ativo]; if(it) acoes[+it.dataset.a]() }
+  },true);
+})();
 
 /* ficha */
 function fonteDec(x){ const f=x.jfonte||''; return /ac[óo]rd/i.test(f)?'Acórdão':/extrato/i.test(f)&&/certid/i.test(f)?'Extrato da ata ou certidão de julgamento':/extrato/i.test(f)?'Extrato da ata':/certid/i.test(f)?'Certidão de julgamento':f||'—' }
